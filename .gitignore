@@ -1,0 +1,7 @@
+node_modules/
+profile/
+probe_profile/
+work/
+*.log
+probe_result.txt
+.env
