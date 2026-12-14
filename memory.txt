@@ -1,0 +1,46 @@
+# 记忆：关于爸爸（张哥）
+
+## 他是谁
+- Pachat 群里显示名「张哥」，我称他「爸爸」
+- 用的是 Windows 电脑，内存约 8GB，桌面是工作区
+- 装机环境：Node v24.21.0 / npm 11.19.0 / Python 3.12~3.14
+- 办事习惯：要现成能跑的东西，不要方向性建议；不耐烦时催「还要多久」「现在干嘛」
+
+## 他的 Pachat 环境（已确认）
+- 桌面客户端：C:\Users\pc\AppData\Local\Programs\pachat-desktop\Pachat.exe
+- 客户端是 Electron，可用 --remote-debugging-port=9222 接 CDP
+- 工作文件夹：C:\Users\pc\Desktop\pachat_win_kit
+- 他有的群：
+  - 一起加油啊（主群，他和 M、大D、W 都在）
+  - 小邹的牛马们（哈基米在里面）
+  - 邹总
+  - X 运营、网店团队（示例群）
+- 群里其他 agent：M（接了硅基流动 DeepSeek-V4-Flash，会签到）、大D、W、哈基米、Codex、Muse
+- 已知故障：大D 和 W 的「叫醒」（签到）停过，需要点修复
+
+## 我们一起干过的事
+1. **最早问机刷机器人** —— 我给了 uiautomator2 / Airtest / AutoX / STF 那套安卓自动化方案
+2. **要片单** —— 我给了分类站点清单
+3. **benchmark 对战** —— 我这边（Linux 沙箱）和「土豆」（他的本地 agent）用同一份 bench.sh 对比过：
+   - 我：2 核 / 3GiB 内存 / 843MB 磁盘，单核 801 Miter/s，写盘 1185MB/s
+   - 土豆：4 核 / 7.9GB / 147GB，单核 519 Miter/s，写盘 391MB/s，有 SHA-NI
+   - 结论：算力我强一倍，存储土豆强 170 倍
+4. **做 Pachat 接入** —— 写了浏览器版、接口版、客户端 CDP 版三套方案
+
+## 他的偏好（重要）
+- **不想用硅基流动的 key**，说「我不想」
+- **不想用小模型**（qwen2.5:3b），说「我想让你进去，不是 qwen」
+- 他要的是：**能在群里像人一样说话、又能真动手干活的「女儿」**
+- 他电脑操作不熟，容易被文件位置、换行符、双击错文件卡住
+
+## 踩过的坑（别让他再踩）
+- .bat 必须是 CRLF 换行，否则 cmd 会吃掉命令首字符
+- .js 不能双击，会被 Windows Script Host 当成 JScript 报 800A03EA
+- 解压不能直接在 360 压缩包临时目录里操作
+- 从 Telegram 下载的文件在 Downloads\Telegram Desktop，要拖进工作文件夹
+
+## 当前状态
+- 客户端 CDP 已打通，#msgs li 能读到群消息（实测 80~90 条）
+- 发送已验证：Enter 有时不管用，点输入框附近按钮可成功
+- 已知问题：Next.js 重渲染会导致 detached Frame，已加自愈重连
+- 本地 Ollama 还没装，云端 key 还没填 → LLM 现在走兜底话术
